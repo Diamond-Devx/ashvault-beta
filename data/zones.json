@@ -1,0 +1,317 @@
+{
+  "zones": [
+    {
+      "id": "classic",
+      "name": "Zone 1: Classic Wasteland",
+      "shortName": "Classic",
+      "biome": "classic",
+      "phase": 1,
+      "unlocked": true,
+      "mapWidth": 4400,
+      "mapHeight": 4400,
+      "minibossesForMapBoss": 12,
+      "extractionRule": "miniboss_or_boss",
+      "allowMidRunQuitPenalty": false,
+      "enemyPool": [
+        "ash_stalker",
+        "rust_raider",
+        "plague_crawler",
+        "ash_hopper",
+        "burrow_worm",
+        "mimic_scrapper",
+        "spore_bloater",
+        "saw_maniac",
+        "scrap_drone",
+        "cinder_ghoul",
+        "cinder_spitter",
+        "scrap_marksman",
+        "volt_wisp",
+        "scrap_brute",
+        "bunker_golem",
+        "shield_bastion",
+        "mirror_phantom",
+        "dread_enforcer",
+        "rift_reaper"
+      ],
+      "minibossPool": [
+        "miniboss_iron_hound",
+        "miniboss_cinder_warden",
+        "miniboss_vault_crusher",
+        "miniboss_phantom_marshal",
+        "miniboss_brood_matriarch"
+      ],
+      "mapBossId": "boss_ash_sovereign",
+      "bonuses": {
+        "bossLootMult": 1.0,
+        "rareOverride": null,
+        "cosmeticDropChance": 0,
+        "soulGemBoost": false
+      },
+      "difficulties": {
+        "EZ": {
+          "label": "EZ",
+          "hpMult": 0.75,
+          "dmgMult": 0.75,
+          "spawnRateMult": 0.85,
+          "banknoteMult": 0.85,
+          "lootMult": 0.9,
+          "description": "Forgiving scavenging run. Ideal for testing gear and learning extraction timings."
+        },
+        "Normal": {
+          "label": "Normal",
+          "hpMult": 1.0,
+          "dmgMult": 1.0,
+          "spawnRateMult": 1.0,
+          "banknoteMult": 1.0,
+          "lootMult": 1.0,
+          "description": "Standard Ashvault wasteland balance. Full core survival loop."
+        },
+        "Hard": {
+          "label": "Hard",
+          "hpMult": 1.45,
+          "dmgMult": 1.35,
+          "spawnRateMult": 1.15,
+          "banknoteMult": 1.35,
+          "lootMult": 1.2,
+          "description": "Denser hostiles and heavier blows. Elevated Banknote and equipment yields."
+        },
+        "Master": {
+          "label": "Master",
+          "hpMult": 2.0,
+          "dmgMult": 1.75,
+          "spawnRateMult": 1.3,
+          "banknoteMult": 1.8,
+          "lootMult": 1.4,
+          "description": "Lethal outer-sector gauntlet. Bring Very Rare or Artifact gear."
+        }
+      },
+      "lore": "Sector 04 perimeter. Twelve autonomous wardens still patrol the ruined highway around the Sovereign's Vault."
+    },
+    {
+      "id": "challenge",
+      "name": "Zone 2: Challenger's Citadel",
+      "shortName": "Challenge",
+      "biome": "crimson",
+      "phase": 2,
+      "unlocked": true,
+      "mapWidth": 3000,
+      "mapHeight": 3000,
+      "minibossesForMapBoss": 4,
+      "extractionRule": "boss_kill_only_strict",
+      "allowMidRunQuitPenalty": true,
+      "enemyPool": ["dread_enforcer", "rift_reaper", "shield_bastion", "mirror_phantom"],
+      "minibossPool": ["miniboss_iron_hound", "miniboss_cinder_warden", "miniboss_vault_crusher", "miniboss_phantom_marshal", "miniboss_brood_matriarch"],
+      "mapBossId": "boss_ash_sovereign",
+      "bonuses": {
+        "bossLootMult": 1.5,
+        "rareOverride": null,
+        "cosmeticDropChance": 0,
+        "scrapLootMult": 1.25,
+        "soulGemBoost": false
+      },
+      "difficulties": {
+        "Normal": {
+          "label": "Normal",
+          "hpMult": 1.15,
+          "dmgMult": 1.15,
+          "spawnRateMult": 1.0,
+          "banknoteMult": 1.35,
+          "lootMult": 1.2,
+          "description": "All-Elite fortified citadel with random Bosses & 1.5× Boss loot."
+        },
+        "Hard": {
+          "label": "Hard",
+          "hpMult": 1.55,
+          "dmgMult": 1.45,
+          "spawnRateMult": 1.15,
+          "banknoteMult": 1.65,
+          "lootMult": 1.35,
+          "description": "Relentless elite squads and rapid warden deployment."
+        },
+        "Master": {
+          "label": "Master",
+          "hpMult": 2.1,
+          "dmgMult": 1.85,
+          "spawnRateMult": 1.3,
+          "banknoteMult": 2.15,
+          "lootMult": 1.55,
+          "description": "Apex lethal arena. Bring enhanced Artifact or Dimensional gear."
+        }
+      },
+      "description": "No weak mobs—exclusively elite high-DMG tanky monsters with frequent Miniboss & Map Boss spawns. 1.5× Boss loot (no SoulGem boost). Strict boss-kill extraction (quit = DEATH).",
+      "lore": "Inner reactor ring of Sector 04. Only armored enforcers survived the meltdown."
+    },
+    {
+      "id": "endless",
+      "name": "Zone 3: Endless Expanse",
+      "shortName": "Endless",
+      "biome": "frost_ash",
+      "phase": 2,
+      "unlocked": true,
+      "mapWidth": 5880,
+      "mapHeight": 5880,
+      "areaMultiplier": 6,
+      "minibossesForMapBoss": 12,
+      "exitMinibossCount": 6,
+      "exitMapBossCount": 1,
+      "extractionRule": "endless_6_miniboss_or_1_boss",
+      "allowMidRunQuitPenalty": false,
+      "enemyPool": [
+        "ash_stalker",
+        "rust_raider",
+        "plague_crawler",
+        "ash_hopper",
+        "burrow_worm",
+        "mimic_scrapper",
+        "spore_bloater",
+        "saw_maniac",
+        "scrap_drone",
+        "cinder_ghoul",
+        "cinder_spitter",
+        "scrap_marksman",
+        "volt_wisp",
+        "scrap_brute",
+        "bunker_golem",
+        "shield_bastion",
+        "mirror_phantom",
+        "dread_enforcer",
+        "rift_reaper"
+      ],
+      "minibossPool": [
+        "miniboss_iron_hound",
+        "miniboss_cinder_warden",
+        "miniboss_vault_crusher",
+        "miniboss_phantom_marshal",
+        "miniboss_brood_matriarch"
+      ],
+      "mapBossId": "boss_ash_sovereign",
+      "bonuses": {
+        "bossLootMult": 1.1,
+        "rareOverride": 0.05,
+        "cosmeticDropChance": 0.04,
+        "scrapLootMult": 1.35,
+        "soulGemBoost": false
+      },
+      "difficulties": {
+        "EZ": {
+          "label": "EZ",
+          "hpMult": 0.85,
+          "dmgMult": 0.8,
+          "spawnRateMult": 0.9,
+          "banknoteMult": 0.95,
+          "lootMult": 1.0,
+          "description": "Long-haul expedition across the 5880×5880 ash frontier."
+        },
+        "Normal": {
+          "label": "Normal",
+          "hpMult": 1.05,
+          "dmgMult": 1.05,
+          "spawnRateMult": 1.05,
+          "banknoteMult": 1.15,
+          "lootMult": 1.15,
+          "description": "Huge outer expanse: 5% Very Rare boost + Safe House Cosmetics."
+        },
+        "Hard": {
+          "label": "Hard",
+          "hpMult": 1.5,
+          "dmgMult": 1.4,
+          "spawnRateMult": 1.2,
+          "banknoteMult": 1.5,
+          "lootMult": 1.3,
+          "description": "High-yield deep scavenging with heavier patrols."
+        },
+        "Master": {
+          "label": "Master",
+          "hpMult": 2.05,
+          "dmgMult": 1.8,
+          "spawnRateMult": 1.35,
+          "banknoteMult": 2.0,
+          "lootMult": 1.5,
+          "description": "Ultimate endurance trek. Bring plenty of rations & water."
+        }
+      },
+      "description": "Massive 5880×5880 outer frontier with 16 landmarks. Defeat 6 Minibosses OR 1 Map Boss to open an exit. Rare drop rate boosted to 5% (no SoulGem boost) + Safe House Cosmetics.",
+      "lore": "Beyond the ring wall lies the white-ash plain—miles of buried convoys and forgotten vaults."
+    },
+    {
+      "id": "foundry",
+      "name": "Zone 4: Scorched Foundry",
+      "shortName": "Foundry",
+      "biome": "foundry",
+      "phase": 2,
+      "unlocked": true,
+      "mapWidth": 3800,
+      "mapHeight": 3800,
+      "minibossesForMapBoss": 8,
+      "extractionRule": "miniboss_or_boss",
+      "allowMidRunQuitPenalty": false,
+      "enemyPool": [
+        "rust_raider",
+        "mimic_scrapper",
+        "saw_maniac",
+        "scrap_drone",
+        "cinder_ghoul",
+        "cinder_spitter",
+        "scrap_marksman",
+        "volt_wisp",
+        "scrap_brute",
+        "bunker_golem",
+        "shield_bastion"
+      ],
+      "minibossPool": [
+        "miniboss_cinder_warden",
+        "miniboss_vault_crusher",
+        "miniboss_iron_hound",
+        "miniboss_phantom_marshal"
+      ],
+      "mapBossId": "boss_ash_sovereign",
+      "bonuses": {
+        "bossLootMult": 1.15,
+        "rareOverride": null,
+        "cosmeticDropChance": 0,
+        "scrapLootMult": 2.0,
+        "soulGemBoost": false
+      },
+      "difficulties": {
+        "EZ": {
+          "label": "EZ",
+          "hpMult": 0.8,
+          "dmgMult": 0.8,
+          "spawnRateMult": 0.9,
+          "banknoteMult": 0.9,
+          "lootMult": 1.0,
+          "description": "Scrap-rich smelter yards. Great for farming crafting & upgrade mats."
+        },
+        "Normal": {
+          "label": "Normal",
+          "hpMult": 1.05,
+          "dmgMult": 1.05,
+          "spawnRateMult": 1.0,
+          "banknoteMult": 1.1,
+          "lootMult": 1.1,
+          "description": "2× Scrap & Junk yields across 9 refinery landmarks (8 Minibosses → Map Boss)."
+        },
+        "Hard": {
+          "label": "Hard",
+          "hpMult": 1.5,
+          "dmgMult": 1.4,
+          "spawnRateMult": 1.15,
+          "banknoteMult": 1.45,
+          "lootMult": 1.25,
+          "description": "Heavy furnace defenders with rich industrial salvage."
+        },
+        "Master": {
+          "label": "Master",
+          "hpMult": 2.0,
+          "dmgMult": 1.75,
+          "spawnRateMult": 1.3,
+          "banknoteMult": 1.9,
+          "lootMult": 1.45,
+          "description": "Molten industrial gauntlet with top scrap and banknote payouts."
+        }
+      },
+      "description": "Industrial smelter & scrapyard district. 2× Rusted Metal Scrap, Junk Parts & Wire Coil drops for Crafting and Enhancement. Defeat 8 Minibosses to summon the Map Boss.",
+      "lore": "Blast furnaces #1–#9 never cooled completely. Scavengers brave the slag pits for high-grade alloy."
+    }
+  ]
+}

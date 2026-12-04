@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASHVAULT — Closed Beta Test Version</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Closed Beta Enter-Key Gate -->
+  <div id="key-gate-screen" class="hidden"></div>
+
+  <!-- Active Run Canvas Layer -->
+  <canvas id="game-canvas" class="hidden"></canvas>
+
+  <!-- In-Run HUD Overlay -->
+  <div id="hud-overlay" class="hidden">
+    <div class="hud-top-left">
+      <div class="hud-panel hud-zone-bar">
+        <span id="hud-zone-label" class="accent-amber">CLASSIC // NORMAL</span>
+        <span id="hud-timer" class="muted">00:00</span>
+      </div>
+      <div class="hud-panel hud-location-bar">
+        <span id="hud-location-name">VAULT 04 PAD</span>
+        <span id="hud-poi-count" class="muted">POI 1/9</span>
+      </div>
+      <div class="hud-panel hud-objective-bar">
+        <div class="objective-row">
+          <span class="objective-label">MINIBOSSES</span>
+          <span id="hud-miniboss-count" class="objective-val">0 / 12</span>
+        </div>
+        <div class="progress-track">
+          <div id="hud-miniboss-fill" class="progress-fill amber" style="width: 0%"></div>
+        </div>
+        <div id="hud-boss-status" class="objective-status hidden"></div>
+      </div>
+      <div class="hud-panel hud-currency-row">
+        <span class="pill banknote">฿ <strong id="hud-banknotes">0</strong></span>
+        <span class="pill soulgem">◆ <strong id="hud-soulgems">0</strong></span>
+        <span class="pill bag">BAG <strong id="hud-bag-count">0/16</strong></span>
+      </div>
+    </div>
+
+    <div class="hud-top-center">
+      <div id="hud-boss-bar" class="hud-panel boss-bar hidden">
+        <div class="boss-bar-header">
+          <span id="hud-boss-name">THE ASH SOVEREIGN</span>
+          <span id="hud-boss-hp-text">1450 / 1450</span>
+        </div>
+        <div class="progress-track tall">
+          <div id="hud-boss-hp-fill" class="progress-fill crimson" style="width: 100%"></div>
+        </div>
+      </div>
+      <div id="hud-spawn-countdown" class="hud-panel spawn-countdown hidden"></div>
+      <div id="hud-announcement" class="announcement hidden"></div>
+    </div>
+
+    <div class="hud-bottom-left">
+      <div class="hud-panel vitals-panel">
+        <div class="vital-row">
+          <span class="vital-label hp">HP</span>
+          <div class="progress-track"><div id="hud-hp-fill" class="progress-fill hp" style="width: 100%"></div></div>
+          <span id="hud-hp-text" class="vital-num">110/110</span>
+        </div>
+        <div class="vital-row">
+          <span class="vital-label sta">STA</span>
+          <div class="progress-track"><div id="hud-sta-fill" class="progress-fill sta" style="width: 100%"></div></div>
+          <span id="hud-sta-text" class="vital-num">100/100</span>
+        </div>
+        <div class="vital-row">
+          <span class="vital-label fat">FAT</span>
+          <div class="progress-track"><div id="hud-fat-fill" class="progress-fill fat" style="width: 100%"></div></div>
+          <span id="hud-fat-text" class="vital-num">100%</span>
+        </div>
+        <div id="hud-ammo-row" class="vital-row hidden">
+          <span class="vital-label ammo">MAG</span>
+          <div class="progress-track"><div id="hud-ammo-fill" class="progress-fill ammo" style="width: 100%"></div></div>
+          <span id="hud-ammo-text" class="vital-num">8/8</span>
+        </div>
+        <div id="hud-buffs" class="buff-strip"></div>
+      </div>
+    </div>
+
+    <div class="hud-bottom-center">
+      <div id="hud-interact-prompt" class="interact-prompt hidden">[E] Interact</div>
+      <div id="hud-quickbar" class="quickbar"></div>
+    </div>
+
+    <div class="hud-bottom-right">
+      <div class="hud-panel controls-hint">
+        <span><b>WASD</b> Move</span>
+        <span><b>LMB</b> Attack</span>
+        <span><b>R</b> Reload</span>
+        <span><b>Space</b> Dodge</span>
+        <span><b>Shift</b> Sprint</span>
+        <span><b>E</b> Interact</span>
+        <span><b>G</b> Emote</span>
+        <span><b>1-4</b> Eat</span>
+        <span><b>Tab</b> Bag</span>
+        <span><b>K</b> Skills</span>
+        <span><b>Esc</b> Pause</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Safe House / Base UI Screen -->
+  <div id="base-screen"></div>
+
+  <!-- Modal Layer (Extraction, Run Summary, In-Run Bag, Pause, Mock Shop) -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-container" class="modal-box"></div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

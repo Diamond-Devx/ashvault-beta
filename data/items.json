@@ -1,0 +1,997 @@
+{
+  "dropRates": {
+    "soulGem": {
+      "mapBoss": 0.00001,
+      "miniboss": 0.0000015,
+      "affectedByZoneBonus": false
+    },
+    "artifact": {
+      "minibossMin": 0.07,
+      "minibossMax": 0.1,
+      "mapBoss": 0.25
+    },
+    "dimensional": {
+      "mapBoss": 0.007,
+      "miniboss": 0.00025,
+      "allowedSlots": [
+        "charm",
+        "necklace",
+        "mask",
+        "ring"
+      ]
+    },
+    "secretRelic": {
+      "globalRate": 0.0001,
+      "totalSecretPieces": 12,
+      "totalSpecialPieces": 1
+    },
+    "veryRare": {
+      "normalMob": 0.006,
+      "elite": 0.025,
+      "miniboss": 0.28,
+      "mapBoss": 0.85,
+      "endlessZoneOverride": 0.05
+    },
+    "uncommon": {
+      "normalMob": 0.14,
+      "elite": 0.35,
+      "miniboss": 0.85,
+      "mapBoss": 1
+    },
+    "common": {
+      "normalMob": 0.55,
+      "elite": 0.7,
+      "miniboss": 0.9,
+      "mapBoss": 1
+    }
+  },
+  "items": [
+    {
+      "id": "food_stale_ration",
+      "name": "Stale Vault Ration",
+      "tier": "common",
+      "category": "consumable",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 10,
+      "value": 550,
+      "iconColor": "#c9a46b",
+      "effects": {
+        "healHp": 22,
+        "restoreFatigue": 32,
+        "restoreStamina": 20,
+        "fatigueDrainMult": 0.7,
+        "buffDuration": 35
+      },
+      "description": "Vacuum-sealed biscuit bar. Restores HP & Fatigue and slows fatigue drain by 30% for 35s."
+    },
+    {
+      "id": "drink_filtered_water",
+      "name": "Filtered Ash-Water",
+      "tier": "common",
+      "category": "consumable",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 10,
+      "value": 600,
+      "iconColor": "#60a5fa",
+      "effects": {
+        "healHp": 12,
+        "restoreFatigue": 26,
+        "restoreStamina": 45,
+        "fatigueDrainMult": 0.6,
+        "speedBonus": 0.08,
+        "buffDuration": 40
+      },
+      "description": "Charcoal-filtered canteen. Restores Stamina & Fatigue; slows fatigue drain by 40% and +8% speed for 40s."
+    },
+    {
+      "id": "food_canned_stew",
+      "name": "Pre-Fall Canned Stew",
+      "tier": "common",
+      "category": "consumable",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 6,
+      "value": 900,
+      "iconColor": "#ea580c",
+      "effects": {
+        "healHp": 42,
+        "restoreFatigue": 50,
+        "restoreStamina": 30,
+        "fatigueDrainMult": 0.55,
+        "damageBonus": 3,
+        "buffDuration": 45
+      },
+      "description": "Warm protein stew. Heavy HP/Fatigue recovery, -45% fatigue drain and +3 ATK for 45s."
+    },
+    {
+      "id": "drink_stim_brew",
+      "name": "Bunker Stim-Coffee",
+      "tier": "common",
+      "category": "consumable",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 8,
+      "value": 750,
+      "iconColor": "#a16207",
+      "effects": {
+        "healHp": 5,
+        "restoreFatigue": 20,
+        "restoreStamina": 65,
+        "fatigueDrainMult": 0.5,
+        "speedBonus": 0.14,
+        "buffDuration": 30
+      },
+      "description": "Bitter synthetic espresso. Massive stamina surge, -50% fatigue drain and +14% move speed for 30s."
+    },
+    {
+      "id": "mat_rust_scrap",
+      "name": "Rusted Metal Scrap",
+      "tier": "common",
+      "category": "material",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 50,
+      "value": 550,
+      "iconColor": "#8c7a6b",
+      "description": "Salvaged metal plating and bolts. Core resource for Crafting & Gear Enhancement (+1..+10)."
+    },
+    {
+      "id": "mat_junk_parts",
+      "name": "Wasteland Junk Parts",
+      "tier": "common",
+      "category": "material",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 50,
+      "value": 500,
+      "iconColor": "#78716c",
+      "description": "Assorted salvaged junk, springs, and casings dismantled from old gear. Used in Fabrication Bench recipes & upgrades."
+    },
+    {
+      "id": "mat_ash_cloth",
+      "name": "Scorched Fiber Cloth",
+      "tier": "common",
+      "category": "material",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 50,
+      "value": 550,
+      "iconColor": "#94a3b8",
+      "description": "Heat-resistant weave stripped from ruined tents. Basic crafting material."
+    },
+    {
+      "id": "mat_wire_coil",
+      "name": "Copper Wire Coil",
+      "tier": "common",
+      "category": "material",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 50,
+      "value": 650,
+      "iconColor": "#d97706",
+      "description": "Conductive salvaged wire from dead Vault relays. Used for crafting electronics & accessories."
+    },
+    {
+      "id": "wpn_scrap_pipe",
+      "name": "Scrap Iron Pipe",
+      "tier": "common",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "melee",
+      "value": 600,
+      "iconColor": "#9ca3af",
+      "stats": {
+        "damage": 20,
+        "attackSpeed": 2.2,
+        "range": 94,
+        "arc": 1.85,
+        "staminaCost": 6
+      },
+      "description": "Long reinforced iron plumbing pipe wrapped in grip tape. Wide, dependable melee reach for starter runs."
+    },
+    {
+      "id": "wpn_rust_pistol",
+      "name": "9mm Wasteland Sidearm",
+      "tier": "uncommon",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "ranged",
+      "value": 2400,
+      "iconColor": "#64748b",
+      "stats": {
+        "damage": 18,
+        "attackSpeed": 2.6,
+        "range": 380,
+        "projectileSpeed": 560,
+        "spread": 0.06,
+        "magSize": 8,
+        "reloadTime": 1.15,
+        "staminaCost": 4
+      },
+      "description": "Weathered semi-auto pistol (8-round mag, 1.15s reload). Steady ranged damage with low stamina drain."
+    },
+    {
+      "id": "wpn_rebar_cleaver",
+      "name": "Rebar Saw-Cleaver",
+      "tier": "uncommon",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "melee",
+      "value": 2500,
+      "iconColor": "#b45309",
+      "stats": {
+        "damage": 30,
+        "attackSpeed": 1.75,
+        "range": 108,
+        "arc": 2.05,
+        "critChance": 0.08,
+        "staminaCost": 9
+      },
+      "description": "Jagged rebar welded to a saw blade. Wide sweeping arcs."
+    },
+    {
+      "id": "wpn_scrap_spear",
+      "name": "Scrap Rebar Spear",
+      "tier": "common",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "melee",
+      "weaponClass": "spear",
+      "value": 700,
+      "iconColor": "#cbd5e1",
+      "stats": {
+        "damage": 24,
+        "attackSpeed": 1.9,
+        "range": 152,
+        "arc": 0.58,
+        "critChance": 0.10,
+        "knockback": 310,
+        "staminaCost": 6
+      },
+      "description": "หอกเหล็กยาว: แทงไกลพิเศษ (152px) ทะลุศัตรูเป็นแนวตรงและดันถอยแรง · ข้อเสีย: มุมแทงแคบมาก ต้องเล็งตรงตัว"
+    },
+    {
+      "id": "wpn_tactical_pike",
+      "name": "Volt-Tipped Ash Spear",
+      "tier": "very_rare",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "melee",
+      "weaponClass": "spear",
+      "value": 6000,
+      "iconColor": "#38bdf8",
+      "stats": {
+        "damage": 46,
+        "attackSpeed": 2.1,
+        "range": 172,
+        "arc": 0.62,
+        "critChance": 0.18,
+        "knockback": 360,
+        "staminaCost": 7
+      },
+      "description": "หอกปลายไฟฟ้าแรงสูง: แทงระยะไกลสุดในสายประชิด (172px) คริสูง แทงทะลุหลายตัว · ข้อเสีย: มุมแทงแคบ ไม่เหมาะรับมือศัตรูที่รุมรอบทิศ"
+    },
+    {
+      "id": "wpn_scrap_bow",
+      "name": "Scrap Recurve Bow",
+      "tier": "uncommon",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "ranged",
+      "weaponClass": "bow",
+      "value": 2200,
+      "iconColor": "#a16207",
+      "stats": {
+        "damage": 38,
+        "attackSpeed": 1.15,
+        "range": 495,
+        "projectileSpeed": 740,
+        "spread": 0.02,
+        "pierce": 1,
+        "critChance": 0.20,
+        "moveSpeed": 12,
+        "noReload": true,
+        "silent": true,
+        "staminaCost": 10
+      },
+      "description": "ธนูรีเคิร์ฟ: ยิงเงียบไม่เรียกมอนข้างเคียง ไม่ต้องรีโหลด ทะลุ 1 ตัว คริสูง วิ่งไวขึ้น (+12) · ข้อเสีย: ยิงช้าและกิน Stamina ต่อดอกสูง"
+    },
+    {
+      "id": "wpn_compound_bow",
+      "name": "Apex Carbon Compound Bow",
+      "tier": "very_rare",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "ranged",
+      "weaponClass": "bow",
+      "value": 6500,
+      "iconColor": "#22d3ee",
+      "stats": {
+        "damage": 64,
+        "attackSpeed": 1.25,
+        "range": 560,
+        "projectileSpeed": 880,
+        "spread": 0.01,
+        "pierce": 2,
+        "critChance": 0.26,
+        "moveSpeed": 16,
+        "noReload": true,
+        "silent": true,
+        "staminaCost": 11
+      },
+      "description": "ธนูคอมพาวด์คาร์บอน: แรงมาก ยิงเงียบ ไม่ต้องรีโหลด เจาะทะลุ 2 ตัว คริ +26% วิ่งไว (+16) · ข้อเสีย: ยิงช้าและใช้ Stamina สูงต่อดอก"
+    },
+    {
+      "id": "wpn_scrap_smg",
+      "name": "Rustbelt Trench LMG",
+      "tier": "uncommon",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "ranged",
+      "weaponClass": "mg",
+      "value": 2600,
+      "iconColor": "#d97706",
+      "stats": {
+        "damage": 13,
+        "attackSpeed": 7.5,
+        "range": 395,
+        "projectileSpeed": 640,
+        "spread": 0.15,
+        "magSize": 45,
+        "reloadTime": 2.6,
+        "moveSpeed": -22,
+        "staminaCost": 2
+      },
+      "description": "ปืนกลเบา: รัวกระสุนจัด (7.5 นัด/วิ) แม็กใหญ่ 45 นัด ถล่มฝูงมอนสบาย · ข้อเสีย: หนักมาก (-22 Speed) กระสุนบาน และรีโหลดนาน (2.6s)"
+    },
+    {
+      "id": "wpn_vulcan_mg",
+      "name": "Ash-Storm Heavy Machine Gun",
+      "tier": "artifact",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "ranged",
+      "weaponClass": "mg",
+      "value": 17500,
+      "iconColor": "#f59e0b",
+      "stats": {
+        "damage": 24,
+        "attackSpeed": 9.0,
+        "range": 440,
+        "projectileSpeed": 720,
+        "spread": 0.14,
+        "pierce": 1,
+        "critChance": 0.10,
+        "magSize": 60,
+        "reloadTime": 2.8,
+        "moveSpeed": -26,
+        "staminaCost": 2
+      },
+      "description": "ปืนกลหนัก Artifact: รัวโหด 9 นัด/วิ แม็ก 60 นัด ทะลุ 1 ตัว · ข้อเสีย: หนักมาก (-26 Speed) กระสุนกระจาย และรีโหลดนานมาก (2.8s)"
+    },
+    {
+      "id": "eq_helmet_hard_hat",
+      "name": "Reinforced Hard Hat",
+      "tier": "uncommon",
+      "category": "equipment",
+      "slot": "helmet",
+      "value": 1800,
+      "iconColor": "#eab308",
+      "stats": {
+        "defense": 3,
+        "maxHp": 12
+      },
+      "description": "Scavenged mining helmet lined with steel strips."
+    },
+    {
+      "id": "eq_armor_leather_vest",
+      "name": "Patched Leather Rig",
+      "tier": "uncommon",
+      "category": "equipment",
+      "slot": "armor",
+      "value": 2100,
+      "iconColor": "#92400e",
+      "stats": {
+        "defense": 5,
+        "maxHp": 20
+      },
+      "description": "Stitched hide and tire rubber. Stops grazing blows."
+    },
+    {
+      "id": "eq_pants_cargo",
+      "name": "Scavenger Cargo Pants",
+      "tier": "uncommon",
+      "category": "equipment",
+      "slot": "pants",
+      "value": 1750,
+      "iconColor": "#57534e",
+      "stats": {
+        "defense": 3,
+        "maxStamina": 15
+      },
+      "description": "Reinforced knees and utility straps for long treks."
+    },
+    {
+      "id": "eq_boots_tread",
+      "name": "Ash-Tread Boots",
+      "tier": "uncommon",
+      "category": "equipment",
+      "slot": "boots",
+      "value": 1850,
+      "iconColor": "#78350f",
+      "stats": {
+        "defense": 2,
+        "moveSpeed": 16
+      },
+      "description": "Thick-soled boots built to grip loose ash and rubble."
+    },
+    {
+      "id": "acc_necklace_dogtag",
+      "name": "Vault-12 Dogtags",
+      "tier": "uncommon",
+      "category": "accessory",
+      "slot": "necklace",
+      "value": 1950,
+      "iconColor": "#94a3b8",
+      "stats": {
+        "maxHp": 15,
+        "critChance": 0.04
+      },
+      "description": "Stained metal tags stamped with an unknown survivor's ID."
+    },
+    {
+      "id": "acc_mask_dust",
+      "name": "Charcoal Dust Mask",
+      "tier": "uncommon",
+      "category": "accessory",
+      "slot": "mask",
+      "value": 2050,
+      "iconColor": "#475569",
+      "stats": {
+        "defense": 2,
+        "fatigueResist": 0.15
+      },
+      "description": "Filters ash particulates, slowing fatigue buildup by 15%."
+    },
+    {
+      "id": "acc_ring_copper",
+      "name": "Wasteland Band",
+      "tier": "uncommon",
+      "category": "accessory",
+      "slot": "ring",
+      "value": 1900,
+      "iconColor": "#d97706",
+      "stats": {
+        "damage": 3,
+        "maxStamina": 10
+      },
+      "description": "Hammered copper ring that steadies a trigger finger."
+    },
+    {
+      "id": "acc_charm_compass",
+      "name": "Cracked Brass Compass",
+      "tier": "uncommon",
+      "category": "accessory",
+      "slot": "charm",
+      "value": 2150,
+      "iconColor": "#ca8a04",
+      "stats": {
+        "moveSpeed": 10,
+        "pickupRadius": 28
+      },
+      "description": "The needle spins wildly, yet always seems to tug toward salvage."
+    },
+    {
+      "id": "wpn_vr_carbine",
+      "name": "Valkyrie Ash-Carbine",
+      "tier": "very_rare",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "ranged",
+      "value": 6400,
+      "iconColor": "#38bdf8",
+      "stats": {
+        "damage": 29,
+        "attackSpeed": 4,
+        "range": 450,
+        "projectileSpeed": 680,
+        "spread": 0.04,
+        "critChance": 0.1,
+        "magSize": 18,
+        "reloadTime": 1.45,
+        "staminaCost": 4
+      },
+      "description": "Military-grade rapid carbine (18-round mag, 1.45s reload) preserved inside a sealed armory crate."
+    },
+    {
+      "id": "wpn_vr_scattergun",
+      "name": "Trench Repeater Shotgun",
+      "tier": "very_rare",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "ranged",
+      "value": 6600,
+      "iconColor": "#0284c7",
+      "stats": {
+        "damage": 14,
+        "pellets": 5,
+        "attackSpeed": 1.35,
+        "range": 270,
+        "projectileSpeed": 600,
+        "spread": 0.24,
+        "magSize": 5,
+        "reloadTime": 1.6,
+        "staminaCost": 9
+      },
+      "description": "Fires 5 jagged tungsten pellets per blast (5-shell tube, 1.6s reload). Devastating at close range."
+    },
+    {
+      "id": "wpn_vr_vibroblade",
+      "name": "Pulse-Edge Machete",
+      "tier": "very_rare",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "melee",
+      "value": 6200,
+      "iconColor": "#0ea5e9",
+      "stats": {
+        "damage": 46,
+        "attackSpeed": 2.3,
+        "range": 118,
+        "arc": 2.15,
+        "critChance": 0.15,
+        "staminaCost": 7
+      },
+      "description": "Battery-hummed alloy blade that shears through elite plating."
+    },
+    {
+      "id": "eq_vr_helmet_riot",
+      "name": "Aegis Riot Visor",
+      "tier": "very_rare",
+      "category": "equipment",
+      "slot": "helmet",
+      "value": 4800,
+      "iconColor": "#38bdf8",
+      "stats": {
+        "defense": 7,
+        "maxHp": 32,
+        "critChance": 0.05
+      },
+      "description": "Ballistic polycarbonate dome with HUD rangefinders."
+    },
+    {
+      "id": "eq_vr_armor_kevlar",
+      "name": "Bastion Kevlar Exo-Vest",
+      "tier": "very_rare",
+      "category": "equipment",
+      "slot": "armor",
+      "value": 5800,
+      "iconColor": "#0284c7",
+      "stats": {
+        "defense": 12,
+        "maxHp": 55,
+        "fatigueResist": 0.1
+      },
+      "description": "Layered ceramic-weave armor favored by deep-sector raiders."
+    },
+    {
+      "id": "eq_vr_pants_tactical",
+      "name": "Strider Exo-Greaves",
+      "tier": "very_rare",
+      "category": "equipment",
+      "slot": "pants",
+      "value": 5000,
+      "iconColor": "#0369a1",
+      "stats": {
+        "defense": 7,
+        "maxStamina": 35,
+        "moveSpeed": 12
+      },
+      "description": "Spring-assisted leg plating for prolonged wasteland sprints."
+    },
+    {
+      "id": "eq_vr_boots_thruster",
+      "name": "Kinetic Stride Boots",
+      "tier": "very_rare",
+      "category": "equipment",
+      "slot": "boots",
+      "value": 5200,
+      "iconColor": "#38bdf8",
+      "stats": {
+        "defense": 5,
+        "moveSpeed": 30,
+        "maxStamina": 20
+      },
+      "description": "Absorbs impact shock and converts strides into raw speed."
+    },
+    {
+      "id": "art_wpn_sunbreaker",
+      "name": "Sunbreaker Rail-Lance",
+      "tier": "artifact",
+      "category": "weapon",
+      "slot": "weapon",
+      "weaponType": "ranged",
+      "value": 18000,
+      "iconColor": "#f59e0b",
+      "stats": {
+        "damage": 56,
+        "attackSpeed": 2.4,
+        "range": 540,
+        "projectileSpeed": 860,
+        "spread": 0.015,
+        "pierce": 2,
+        "critChance": 0.18,
+        "magSize": 6,
+        "reloadTime": 1.55,
+        "staminaCost": 6
+      },
+      "description": "Artifact rail rifle (6-slug mag, 1.55s reload) that pierces through multiple targets with molten tungsten slugs."
+    },
+    {
+      "id": "art_armor_ashwarden",
+      "name": "Ashwarden Plate",
+      "tier": "artifact",
+      "category": "equipment",
+      "slot": "armor",
+      "value": 16500,
+      "iconColor": "#f59e0b",
+      "stats": {
+        "defense": 20,
+        "maxHp": 95,
+        "hpRegen": 1.2,
+        "fatigueResist": 0.2
+      },
+      "description": "Forged from fallen Sector Guardian alloy. Slowly knits wounds in combat."
+    },
+    {
+      "id": "art_helmet_oracle",
+      "name": "Oracle Thermal Crown",
+      "tier": "artifact",
+      "category": "equipment",
+      "slot": "helmet",
+      "value": 15000,
+      "iconColor": "#fbbf24",
+      "stats": {
+        "defense": 12,
+        "maxHp": 50,
+        "critChance": 0.14,
+        "damage": 6
+      },
+      "description": "Pre-collapse tactical optic visor that exposes structural weakpoints."
+    },
+    {
+      "id": "art_ring_ember",
+      "name": "Signet of the Cinder",
+      "tier": "artifact",
+      "category": "accessory",
+      "slot": "ring",
+      "value": 14500,
+      "iconColor": "#f97316",
+      "stats": {
+        "damage": 10,
+        "critChance": 0.12,
+        "lifesteal": 0.04
+      },
+      "description": "Warm to the touch. Siphons 4% of dealt damage back as vitality."
+    },
+    {
+      "id": "art_mask_rebreather",
+      "name": "Zero-Ash Rebreather",
+      "tier": "artifact",
+      "category": "accessory",
+      "slot": "mask",
+      "value": 14000,
+      "iconColor": "#d97706",
+      "stats": {
+        "defense": 6,
+        "maxStamina": 45,
+        "fatigueResist": 0.45,
+        "hpRegen": 0.6
+      },
+      "description": "Closed-circuit oxygen synth. Nearly halves wasteland fatigue drain."
+    },
+    {
+      "id": "dim_charm_magnet",
+      "name": "Foldspace Loot Tether",
+      "tier": "dimensional",
+      "category": "accessory",
+      "slot": "charm",
+      "value": 32000,
+      "iconColor": "#a855f7",
+      "stats": {
+        "pickupRadius": 160,
+        "moveSpeed": 18,
+        "banknoteBonus": 0.15
+      },
+      "description": "Dimensional Charm. Warps nearby salvage directly to your pack (+160 pickup radius, +15% Banknotes)."
+    },
+    {
+      "id": "dim_necklace_stasis",
+      "name": "Chrono-Stasis Pendant",
+      "tier": "dimensional",
+      "category": "accessory",
+      "slot": "necklace",
+      "value": 34000,
+      "iconColor": "#c084fc",
+      "stats": {
+        "fatigueResist": 0.65,
+        "maxStamina": 40,
+        "staminaRegen": 8
+      },
+      "description": "Dimensional Necklace. Traps bodily exhaustion in a micro-loop (-65% fatigue drain, rapid stamina recovery)."
+    },
+    {
+      "id": "dim_ring_phase",
+      "name": "Phase-Step Signet",
+      "tier": "dimensional",
+      "category": "accessory",
+      "slot": "ring",
+      "value": 33000,
+      "iconColor": "#9333ea",
+      "stats": {
+        "dodgeCooldownBonus": 0.3,
+        "moveSpeed": 22,
+        "critChance": 0.06
+      },
+      "description": "Dimensional Ring. Shortens dodge roll cooldown by 30% for effortless repositioning."
+    },
+    {
+      "id": "dim_mask_echo",
+      "name": "Rift-Sight Respirator",
+      "tier": "dimensional",
+      "category": "accessory",
+      "slot": "mask",
+      "value": 32500,
+      "iconColor": "#a855f7",
+      "stats": {
+        "radarRangeBonus": 2,
+        "pickupRadius": 90,
+        "defense": 4,
+        "fatigueResist": 0.35
+      },
+      "description": "Dimensional Mask. Expands minimap threat/loot clarity and pulls nearby salvage."
+    },
+    {
+      "id": "spec_boss_charm_aegis",
+      "name": "Sovereign's Ash Seal",
+      "tier": "artifact",
+      "category": "special_charm",
+      "slot": "specialCharm",
+      "value": 24000,
+      "iconColor": "#2dd4bf",
+      "stats": {
+        "defense": 8,
+        "maxHp": 40,
+        "hpRegen": 0.8
+      },
+      "description": "Rare Boss-dropped Special Charm. Fits exclusively in the dedicated Special Charm Slot."
+    },
+    {
+      "id": "mat_boss_revive_core",
+      "name": "Lazarus Ash Core",
+      "tier": "artifact",
+      "category": "boss_material",
+      "slot": null,
+      "stackable": true,
+      "maxStack": 10,
+      "value": 20000,
+      "iconColor": "#2dd4bf",
+      "description": "Dropped ONLY by a Map Boss. Used at Base to revive a fallen SoulPet once with permanently boosted stats (Phase 3)."
+    },
+    {
+      "id": "relic_secret_01",
+      "name": "Vault Fragment I — The Ignition",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 1,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (1/12). Inscribed with orbital scrubber telemetry."
+    },
+    {
+      "id": "relic_secret_02",
+      "name": "Vault Fragment II — Sealed Doors",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 2,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (2/12). Contains evacuation orders for Sector 0."
+    },
+    {
+      "id": "relic_secret_03",
+      "name": "Vault Fragment III — Silent Relay",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 3,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (3/12). A shattered frequency crystal."
+    },
+    {
+      "id": "relic_secret_04",
+      "name": "Vault Fragment IV — Cinder Rain",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 4,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (4/12). Atmospheric composition sample from Day 0."
+    },
+    {
+      "id": "relic_secret_05",
+      "name": "Vault Fragment V — Warden Protocol",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 5,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (5/12). Override key fragment for the 12 Guardians."
+    },
+    {
+      "id": "relic_secret_06",
+      "name": "Vault Fragment VI — Glass Horizon",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 6,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (6/12). Fused silica etched with star coordinates."
+    },
+    {
+      "id": "relic_secret_07",
+      "name": "Vault Fragment VII — Last Broadcast",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 7,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (7/12). A looping distress chime."
+    },
+    {
+      "id": "relic_secret_08",
+      "name": "Vault Fragment VIII — Seed Bank",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 8,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (8/12). Cryo-code for dormant biosphere pods."
+    },
+    {
+      "id": "relic_secret_09",
+      "name": "Vault Fragment IX — Rift Echo",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 9,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (9/12). Hums near Dimensional artifacts."
+    },
+    {
+      "id": "relic_secret_10",
+      "name": "Vault Fragment X — Sovereign Log",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 10,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (10/12). Reveals why the Map Bosses never leave."
+    },
+    {
+      "id": "relic_secret_11",
+      "name": "Vault Fragment XI — Blue Sky",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 11,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (11/12). A faded photograph of an unburned cloud."
+    },
+    {
+      "id": "relic_secret_12",
+      "name": "Vault Fragment XII — The Threshold",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "secret",
+      "relicIndex": 12,
+      "slot": null,
+      "stackable": false,
+      "value": 50000,
+      "iconColor": "#f43f5e",
+      "description": "Secret Ending Relic (12/12). Final cipher block of the Ashvault sequence."
+    },
+    {
+      "id": "relic_special_core",
+      "name": "Heart of the First Vault",
+      "tier": "secret_relic",
+      "category": "relic",
+      "relicKind": "special",
+      "relicIndex": 13,
+      "slot": null,
+      "stackable": false,
+      "value": 100000,
+      "iconColor": "#fb7185",
+      "description": "The 1 Special Piece. Combine with all 12 Secret Pieces to unlock the Secret Ending (Phase 3)."
+    },
+    {
+      "id": "cosmetic_neon_banner",
+      "name": "Vault-04 Neon Pennant",
+      "tier": "very_rare",
+      "category": "cosmetic",
+      "slot": null,
+      "stackable": false,
+      "value": 6500,
+      "iconColor": "#22d3ee",
+      "description": "Endless Expanse Safe House Decoration. Flickering cyan pre-fall bunker pennant."
+    },
+    {
+      "id": "cosmetic_vault_lantern",
+      "name": "Amber Rift Lantern",
+      "tier": "very_rare",
+      "category": "cosmetic",
+      "slot": null,
+      "stackable": false,
+      "value": 7200,
+      "iconColor": "#fbbf24",
+      "description": "Endless Expanse Safe House Decoration. Warm amber reactor filament lamp."
+    },
+    {
+      "id": "cosmetic_sovereign_trophy",
+      "name": "Sovereign Crown Replica",
+      "tier": "very_rare",
+      "category": "cosmetic",
+      "slot": null,
+      "stackable": false,
+      "value": 9000,
+      "iconColor": "#f43f5e",
+      "description": "Endless Expanse Safe House Decoration. Forged ceremonial bust of the Ash Sovereign."
+    },
+    {
+      "id": "cosmetic_ash_bonsai",
+      "name": "Cinder-Glass Terrarium",
+      "tier": "very_rare",
+      "category": "cosmetic",
+      "slot": null,
+      "stackable": false,
+      "value": 8000,
+      "iconColor": "#4ade80",
+      "description": "Endless Expanse Safe House Decoration. A sealed glass jar with a living green sprout."
+    }
+  ]
+}

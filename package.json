@@ -1,0 +1,23 @@
+{
+  "name": "ashvault",
+  "version": "0.1.0",
+  "description": "ASHVAULT — Top-Down 2D Post-Apocalyptic Extraction Survival RPG",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  },
+  "keywords": [
+    "extraction",
+    "survival",
+    "roguelite",
+    "canvas",
+    "pixel-art",
+    "post-apocalyptic"
+  ]
+}

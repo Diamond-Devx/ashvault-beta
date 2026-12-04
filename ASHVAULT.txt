@@ -1,0 +1,72 @@
+Act as a Senior Indie Game Developer & Systems Architect.
+First, create a comprehensive `GAME_DESIGN.md` file in the project root based on the full specification below. Then, initialize the project and build **Phase 1 (Playable Core Loop)** first so I can test it immediately before we proceed to Phase 2 and Phase 3.
+
+### Tech Stack & Art Direction:
+- **Engine:** HTML5 Canvas + Vanilla JavaScript (ES6 Modules) + HTML/CSS UI overlay (Electron-ready for future Steam release). *(Change to Python + Pygame if preferred)*
+- **Visual Style:** 2D Pixel Art / Boxy Geometric Procedural Sprites.
+- **Setting:** Post-apocalyptic / End-of-the-world wasteland atmosphere with light background lore/story logs (non-intrusive to gameplay).
+
+---
+
+### Full Game Design Specification (Save to `GAME_DESIGN.md`):
+
+#### 1. Core Extraction Survival Loop
+- Top-down 2D real-time combat, survival (HP, Stamina/Fatigue), and looting.
+- **Map Progression:** Players fight monsters and must defeat **12 Minibosses** to unlock/face the **Map Boss**.
+- **Risk vs. Reward Extraction:** After defeating a Miniboss or Map Boss, an Extraction Portal opens. The player chooses:
+  - **Extract:** Return safely to Base with all collected loot.
+  - **Push Forward:** Continue deeper for better loot, but dying means **losing everything currently equipped/carried**.
+
+#### 2. Currencies & Economy
+- **Banknotes (เงินธนบัตร):** Dropped by monsters (higher tier = better drop rate/amount; large drops from Miniboss/Map Boss). Used for Base Upgrades, Stash Expansion, Pre-run Basic/Crafting Supplies, and buying Skills from In-Map Merchants.
+- **SoulGem (GemSoul):** Ultra-rare premium currency.
+  - Map Boss drop rate: `0.001%`
+  - Miniboss drop rate: `0.00015%`
+  - Mock Shop option: `1 SoulGem = $2 USD` (local mock transaction for testing).
+
+#### 3. Three Game Zones
+1. **Zone 1: Classic**
+   - Standard map size and core loop.
+   - 4 Selectable Difficulties: `EZ`, `Normal`, `Hard`, `Master`.
+2. **Zone 2: Challenge (Challenger's Zone)**
+   - No weak/normal mobs. Populated exclusively by elite, high-DMG, tanky monsters (requires prepared gear).
+   - Rare random spawns of Minibosses and Map Bosses.
+   - **Exclusive Bonus:** Increased boss loot drop rates (does NOT boost SoulGem drop rate).
+   - **Strict Extraction:** Can only extract at dedicated Boss-kill extraction points. Quitting/exiting mid-run counts as **Death (lose all carried items)**.
+3. **Zone 3: Endless**
+   - Map size is **6x larger** than Classic.
+   - Exit condition: Defeat at least **6 Minibosses** OR **1 Map Boss** to spawn an exit.
+   - **Bonus:** Rare item drop rate boosted to **5%** (does NOT boost SoulGem drop rate) + chance to drop **Special Cosmetics/Decorations**.
+
+#### 4. Base (Safe House), Stash & Crafting
+- **Home Stash (ตู้เซฟ/หีบเก็บของ):** Persistent storage (saved via JSON / LocalStorage) where players manage loot and choose their **Loadout** before entering a run.
+- **Base Upgrades:** Spend Banknotes to expand Stash capacity, unlock Crafting/Enhancement benches, and access Pre-run Basic Shop.
+- **Crafting & Enhancement:** Combine looted scrap/materials into new gear, or upgrade/enhance (+1, +2...) existing gear stats.
+- **In-Map Merchant:** Appears during runs; sells special passive/active Skills (including Taming Skill) for Banknotes.
+
+#### 5. Item & Loot Tier Table (Data-driven in `data/items.json`)
+- **Common:** Food & Drinks (temporary buffs, slower fatigue drain), Scrap/Junk, basic crafting mats.
+- **Uncommon:** Banknotes, Equipment (Helmet, Armor, Pants, Boots), Accessories (Necklace, Mask, Ring, Charm).
+- **Very Rare:** High-stat survival Equipment and quality Weapons.
+- **Artifact (อาติแฟค):** `7%–10%` drop rate from Minibosses. Can be Equipment, Accessories, or Weapons.
+- **Dimensional (ระดับต่างมิติ):** `0.7%` from Map Boss, `0.025%` from Miniboss. Powerful utility/convenience without feeling game-breaking. **Restricted almost exclusively to Charms & Accessories** (virtually never normal armor/weapons).
+- **Secret Ending Relics:** `0.01%` drop rate. Collect **12 Secret Pieces + 1 Special Piece** to unlock the **Secret Ending**.
+
+#### 6. Monster Variety & Pet Taming System
+- Multiple monster archetypes and tiers (melee, ranged, tank, elite).
+- **Taming:** Requires unlocking/buying the **Taming Skill** first. Tamed beasts fight alongside the player.
+- **Pet Permadeath & Memorial Loop:**
+  - **1st Death:** Pet dies and drops a **SoulPet** (item recording the pet's name, type, and combat history).
+  - **Resurrection:** Player can revive the pet at Base using a rare material dropped *only* by a **Map Boss**. Revived pets return with permanently boosted stats.
+  - **2nd Death (Final):** Cannot be revived again. Permanently transforms into a **Special Memorial Charm** (Protection or Healing trait) keeping the pet's memory/log intact (modest, balanced stats for sentimental value).
+  - **Special Charm Slot:** Each character has **1 dedicated Special Charm Slot** (separate from normal accessory/charm slots). Can hold a Pet Memorial Charm or a rare Boss-dropped Special Charm.
+
+---
+
+### Execution Plan (Build Phase 1 Now):
+Organize the codebase cleanly into modular folders (`src/core/`, `src/entities/`, `src/systems/`, `src/ui/`, `data/`).
+- **Phase 1 (Build & Verify Now):**
+  1. Generate `GAME_DESIGN.md` and JSON data files (`items.json`, `monsters.json`, `zones.json`) with exact drop tables.
+  2. Build the Base/Stash UI (Loadout selection, persistent save/load).
+  3. Build Zone 1 (Classic - EZ/Normal) playable arena with player movement, combat, fatigue/food, monster spawning, Miniboss counter (12 -> Map Boss), Extraction Portal choice (Extract vs. Push Forward), and Death = Lose Carried Loot.
+- Leave clean hooks/placeholders for **Phase 2** (Challenge & Endless Zones, Crafting/Upgrading, Base Upgrades, In-Map Merchant) and **Phase 3** (Pet Taming/Revive/Memorial Charm system, Secret Ending 12+1 relics, Story Lore).
